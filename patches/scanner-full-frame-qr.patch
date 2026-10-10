@@ -1,0 +1,11 @@
+--- a/smali/com/xiaomi/scanner/module/CodeModule.smali
++++ b/smali/com/xiaomi/scanner/module/CodeModule.smali
+@@
+     .line 432
+     :cond_5
++    # Camera2 supplies a sensor-landscape buffer, but CodeModuleUI calculates
++    # its framing rectangle in the rotated portrait view. Decode the complete
++    # orientation-aware frame so a visible QR code is not cropped out.
++    const/4 v8, 0x0
++
+     new-instance v1, Lcom/xiaomi/scanner/module/code/codec/DecodeParams;

@@ -24,6 +24,14 @@ where a fresh reproduction was not performed for this documentation update.
 
 ## Capability initialization and optional vendor features
 
+### [scanner-full-frame-qr.patch](scanner-full-frame-qr.patch)
+
+Uses Scanner's existing full-frame, orientation-aware decoding path for live
+Camera2 previews. The APK otherwise calculates its scan rectangle in the
+rotated portrait view and applies it to Apollo's raw 2400x1080 landscape
+buffer, which can crop a QR code that is visibly inside the on-screen frame.
+The decoder, supported barcode formats and camera configuration are unchanged.
+
 ### [camera-capabilities-cache.patch](camera-capabilities-cache.patch)
 
 Removes repeated allocation of the capability `SparseArray` in the role-aware
