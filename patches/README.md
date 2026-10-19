@@ -24,6 +24,16 @@ where a fresh reproduction was not performed for this documentation update.
 
 ## Capability initialization and optional vendor features
 
+### [scanner-default-image-editor.patch](scanner-default-image-editor.patch)
+
+Replaces Scanner's hard-coded `com.miui.gallery` private crop intent with the
+standard implicit image-edit intent and grants read/write access to its input
+and output URIs. The resolved input path is re-wrapped using Scanner's own
+FileProvider because modern Android does not permit Scanner to re-grant a
+picker-owned MediaStore URI. Failed first-pass image scans can therefore use
+whichever compatible image editor is installed or selected as default instead
+of crashing when MIUI Gallery is absent.
+
 ### [scanner-full-frame-qr.patch](scanner-full-frame-qr.patch)
 
 Uses Scanner's existing full-frame, orientation-aware decoding path for live
