@@ -52,11 +52,11 @@ PRODUCT_SYSTEM_PROPERTIES += \
 
 # Logging
 PRODUCT_SYSTEM_PROPERTIES += \
-   log.tag.CHIUSECASE=ERROR
+   log.tag.CHIUSECASE=ERROR \
+   persist.vendor.camera.privapp.list=com.android.camera
 
 PRODUCT_VENDOR_PROPERTIES += \
-   persist.vendor.camera.logInfoMask=0 \
-   persist.vendor.camera.privapp.list=com.android.camera
+   persist.vendor.camera.logInfoMask=0
 
 # Sepolicy Camera
 BOARD_VENDOR_SEPOLICY_DIRS += \
